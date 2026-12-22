@@ -9,7 +9,7 @@ from typing import Any, Dict, Optional
 
 from dotenv import load_dotenv
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
@@ -76,11 +76,22 @@ def call_llm(
         cfg_kwargs["response_mime_type"] = "application/json"
 
     t0 = time.perf_counter()
-    response = client.models.generate_content(
-        model=model,
-        contents=cleaned,
-        config=types.GenerateContentConfig(**cfg_kwargs),
-    )
+    max_retries = 3
+    response = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=cleaned,
+                config=types.GenerateContentConfig(**cfg_kwargs),
+            )
+            break
+        except (errors.ServerError, errors.ClientError) as exc:
+            status = getattr(exc, "code", None)
+            if status in (429, 500, 503, 504) and attempt < max_retries:
+                time.sleep(2 * attempt)
+                continue
+            raise
     latency_s = time.perf_counter() - t0
 
     usage = response.usage_metadata

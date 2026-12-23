@@ -1,0 +1,280 @@
+{
+  "tuning": [
+    {
+      "Config (size/ov)": "25/5",
+      "Chunks": 20,
+      "Top-1 Hit": "4/4",
+      "Top-3 Hit": "4/4",
+      "Mean Top-1 Score": 0.594,
+      "Q5 Off-Topic Score": 0.156
+    },
+    {
+      "Config (size/ov)": "45/12",
+      "Chunks": 11,
+      "Top-1 Hit": "4/4",
+      "Top-3 Hit": "4/4",
+      "Mean Top-1 Score": 0.579,
+      "Q5 Off-Topic Score": 0.101
+    },
+    {
+      "Config (size/ov)": "90/15",
+      "Chunks": 7,
+      "Top-1 Hit": "3/4",
+      "Top-3 Hit": "4/4",
+      "Mean Top-1 Score": 0.567,
+      "Q5 Off-Topic Score": 0.085
+    }
+  ],
+  "eval": [
+    {
+      "ID": "Q1",
+      "Answerable": true,
+      "Top Score": 0.65,
+      "Fallback": false,
+      "Retr/FB": 1,
+      "Facts/Refusal": 1,
+      "Citation": 1,
+      "Score (/3)": 3,
+      "Latency (s)": 1.033
+    },
+    {
+      "ID": "Q2",
+      "Answerable": true,
+      "Top Score": 0.7426,
+      "Fallback": false,
+      "Retr/FB": 1,
+      "Facts/Refusal": 1,
+      "Citation": 1,
+      "Score (/3)": 3,
+      "Latency (s)": 0.99
+    },
+    {
+      "ID": "Q3",
+      "Answerable": true,
+      "Top Score": 0.4022,
+      "Fallback": false,
+      "Retr/FB": 1,
+      "Facts/Refusal": 0,
+      "Citation": 1,
+      "Score (/3)": 2,
+      "Latency (s)": 3.353
+    },
+    {
+      "ID": "Q4",
+      "Answerable": true,
+      "Top Score": 0.5221,
+      "Fallback": false,
+      "Retr/FB": 1,
+      "Facts/Refusal": 1,
+      "Citation": 1,
+      "Score (/3)": 3,
+      "Latency (s)": 0.888
+    },
+    {
+      "ID": "Q5",
+      "Answerable": false,
+      "Top Score": 0.0,
+      "Fallback": true,
+      "Retr/FB": 1,
+      "Facts/Refusal": 1,
+      "Citation": 1,
+      "Score (/3)": 3,
+      "Latency (s)": 0.0
+    }
+  ],
+  "total_pts": 14,
+  "max_pts": 15,
+  "details": [
+    {
+      "id": "Q1",
+      "question": "How do I fix PyTorch's missing vcruntime140_1.dll error on Windows?",
+      "expected_source": "onboarding_guide.md",
+      "must_contain": [
+        "msvc-runtime",
+        ".pth"
+      ],
+      "answerable": true,
+      "result": {
+        "question": "How do I fix PyTorch's missing vcruntime140_1.dll error on Windows?",
+        "answer": "To fix PyTorch's missing `vcruntime140_1.dll` error on Windows, install `msvc-runtime` inside the `.venv` and add a `.pth` file in `site-packages` pointing `os.add_dll_directory` to `.venv/Scripts` [onboarding_guide.md#c1, onboarding_guide.md#c2].",
+        "sources": [
+          {
+            "chunk_id": "onboarding_guide.md#c1",
+            "source": "onboarding_guide.md",
+            "text": "# Internship Onboarding Guide New interns should set up a Python virtual environment named `.venv` in the repository root and install required packages from `requirements.txt`. On Windows machines where PyTorch reports a missing `vcruntime140_1.dll` error (`WinError 126` on `shm.dll`), install `msvc-runtime` inside `.venv` and add",
+            "score": 0.65
+          },
+          {
+            "chunk_id": "onboarding_guide.md#c2",
+            "source": "onboarding_guide.md",
+            "text": "`vcruntime140_1.dll` error (`WinError 126` on `shm.dll`), install `msvc-runtime` inside `.venv` and add a `.pth` file in `site-packages` pointing `os.add_dll_directory` to `.venv/Scripts`. Register the virtual environment as a Jupyter kernel named `task-lists-venv` using `ipykernel install --user` so all notebooks run against the same packages.",
+            "score": 0.5807
+          }
+        ],
+        "top_score": 0.65,
+        "fallback_used": false,
+        "latency_s": 1.033,
+        "input_tokens": 302,
+        "output_tokens": 83
+      },
+      "score": 3,
+      "checks": {
+        "retr": true,
+        "fact": true,
+        "cite": true
+      }
+    },
+    {
+      "id": "Q2",
+      "question": "Which files must never be committed to Git, and how do I undo a single uncommitted edit?",
+      "expected_source": "git_workflow.md",
+      "must_contain": [
+        ".env",
+        "git restore"
+      ],
+      "answerable": true,
+      "result": {
+        "question": "Which files must never be committed to Git, and how do I undo a single uncommitted edit?",
+        "answer": "Based on the provided documents:\n\n* **Files that must never be committed:** Virtual environments (`.venv/`), large dataset folders (`data/`), compiled caches (`__pycache__/`), and local secret files (`.env`) [git_workflow.md#c2].\n* **How to undo an uncommitted edit in a single file:** Use `git restore <path>` [git_workflow.md#c3].",
+        "sources": [
+          {
+            "chunk_id": "git_workflow.md#c3",
+            "source": "git_workflow.md",
+            "text": "(`.env`). Verify `.gitignore` blocks them before running `git add`. To undo an uncommitted edit in a single file, use `git restore <path>`. Do not push new commits expecting them to join an already-merged pull request.",
+            "score": 0.7426
+          },
+          {
+            "chunk_id": "git_workflow.md#c2",
+            "source": "git_workflow.md",
+            "text": "push with `git push -u origin feat/dayXX`, and open a pull request into `dev` for mentor review. Never commit virtual environments (`.venv/`), large dataset folders (`data/`), compiled caches (`__pycache__/`), or local secret files (`.env`). Verify `.gitignore` blocks them before running `git add`. To undo an",
+            "score": 0.5167
+          },
+          {
+            "chunk_id": "git_workflow.md#c1",
+            "source": "git_workflow.md",
+            "text": "# Git Branch & PR Workflow Every daily assignment must be developed on its own feature branch created from an updated `dev` branch using `git switch -c feat/dayXX`. Make focused commits per deliverable, push with `git push -u origin feat/dayXX`, and open a pull request",
+            "score": 0.2823
+          }
+        ],
+        "top_score": 0.7426,
+        "fallback_used": false,
+        "latency_s": 0.99,
+        "input_tokens": 313,
+        "output_tokens": 88
+      },
+      "score": 3,
+      "checks": {
+        "retr": true,
+        "fact": true,
+        "cite": true
+      }
+    },
+    {
+      "id": "Q3",
+      "question": "How do I prevent data leakage with StandardScaler and what should a model return for CrossEntropyLoss?",
+      "expected_source": "ml_best_practices.md",
+      "must_contain": [
+        "training",
+        "logits"
+      ],
+      "answerable": true,
+      "result": {
+        "question": "How do I prevent data leakage with StandardScaler and what should a model return for CrossEntropyLoss?",
+        "answer": "To prevent data leakage with `StandardScaler`, fit the scaler only on the training set, then reuse it to transform the validation and test sets [ml_best_practices.md#c1]. \n\nBased on the provided documents, I do not know what a model should return for `CrossEntropyLoss`.",
+        "sources": [
+          {
+            "chunk_id": "ml_best_practices.md#c1",
+            "source": "ml_best_practices.md",
+            "text": "# ML & Deep Learning Best Practices Always split datasets into train, validation, and held-out test sets and set fixed random seeds (such as `42`) for reproducible runs. Fit preprocessing scalers like `StandardScaler` only on the training set, then reuse them to transform validation and",
+            "score": 0.4022
+          },
+          {
+            "chunk_id": "llm_api_policy.md#c3",
+            "source": "llm_api_policy.md",
+            "text": "3 attempts) to handle transient HTTP `429` rate limits and `503` high-demand server errors gracefully. For RAG pipelines, always enforce a minimum similarity threshold (`min_score`) and return an honest fallback message without calling the LLM when no relevant context is retrieved.",
+            "score": 0.3075
+          }
+        ],
+        "top_score": 0.4022,
+        "fallback_used": false,
+        "latency_s": 3.353,
+        "input_tokens": 242,
+        "output_tokens": 63
+      },
+      "score": 2,
+      "checks": {
+        "retr": true,
+        "fact": false,
+        "cite": true
+      }
+    },
+    {
+      "id": "Q4",
+      "question": "Where should GEMINI_API_KEY be stored and how should HTTP 429 or 503 errors be handled?",
+      "expected_source": "llm_api_policy.md",
+      "must_contain": [
+        ".env",
+        "retry"
+      ],
+      "answerable": true,
+      "result": {
+        "question": "Where should GEMINI_API_KEY be stored and how should HTTP 429 or 503 errors be handled?",
+        "answer": "`GEMINI_API_KEY` must be stored inside the local `.env` file [llm_api_policy.md#c1]. \n\nHTTP `429` and `503` errors should be handled by wrapping API calls with retry backoff up to 3 attempts [llm_api_policy.md#c2, llm_api_policy.md#c3].",
+        "sources": [
+          {
+            "chunk_id": "llm_api_policy.md#c1",
+            "source": "llm_api_policy.md",
+            "text": "# LLM & RAG API Policy All LLM API keys (such as `GEMINI_API_KEY`) must be stored inside the local `.env` file and loaded via `python-dotenv`. Never hardcode secrets in source code, print them in notebook outputs, or commit `.env` to Git. Use `gemini-3.5-flash-lite` for fast,",
+            "score": 0.5221
+          },
+          {
+            "chunk_id": "llm_api_policy.md#c2",
+            "source": "llm_api_policy.md",
+            "text": "in notebook outputs, or commit `.env` to Git. Use `gemini-3.5-flash-lite` for fast, free-tier development tasks and enable `response_mime_type=\"application/json\"` whenever downstream Python code expects structured output. Wrap API calls with retry backoff (up to 3 attempts) to handle transient HTTP `429` rate limits and `503` high-demand",
+            "score": 0.4515
+          },
+          {
+            "chunk_id": "llm_api_policy.md#c3",
+            "source": "llm_api_policy.md",
+            "text": "3 attempts) to handle transient HTTP `429` rate limits and `503` high-demand server errors gracefully. For RAG pipelines, always enforce a minimum similarity threshold (`min_score`) and return an honest fallback message without calling the LLM when no relevant context is retrieved.",
+            "score": 0.3329
+          }
+        ],
+        "top_score": 0.5221,
+        "fallback_used": false,
+        "latency_s": 0.888,
+        "input_tokens": 374,
+        "output_tokens": 87
+      },
+      "score": 3,
+      "checks": {
+        "retr": true,
+        "fact": true,
+        "cite": true
+      }
+    },
+    {
+      "id": "Q5",
+      "question": "What is our company's annual vacation leave policy and carryover limit?",
+      "expected_source": null,
+      "must_contain": [],
+      "answerable": false,
+      "result": {
+        "question": "What is our company's annual vacation leave policy and carryover limit?",
+        "answer": "I don't know based on the provided documents. No passages met the minimum relevance threshold \u2014 try rephrasing or uploading a relevant document.",
+        "sources": [],
+        "top_score": 0.0,
+        "fallback_used": true,
+        "latency_s": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "score": 3,
+      "checks": {
+        "retr": true,
+        "fact": true,
+        "cite": true
+      }
+    }
+  ]
+}

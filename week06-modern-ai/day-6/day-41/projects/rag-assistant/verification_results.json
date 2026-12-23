@@ -1,0 +1,95 @@
+{
+  "normal": [
+    {
+      "question": "How do I fix PyTorch's missing vcruntime140_1.dll error on Windows?",
+      "answer": "To fix PyTorch's missing `vcruntime140_1.dll` error on Windows, install `msvc-runtime` inside `.venv` and add a `.pth` file in `site-packages` that points `os.add_dll_directory` to `.venv/Scripts` [onboarding_guide.md#c1, onboarding_guide.md#c2].",
+      "sources": [
+        {
+          "chunk_id": "onboarding_guide.md#c1",
+          "source": "onboarding_guide.md",
+          "text": "# Internship Onboarding Guide New interns should set up a Python virtual environment named `.venv` in the repository root and install required packages from `requirements.txt`. On Windows machines where PyTorch reports a missing `vcruntime140_1.dll` error (`WinError 126` on `shm.dll`), install `msvc-runtime` inside `.venv` and add",
+          "score": 0.65
+        },
+        {
+          "chunk_id": "onboarding_guide.md#c2",
+          "source": "onboarding_guide.md",
+          "text": "`vcruntime140_1.dll` error (`WinError 126` on `shm.dll`), install `msvc-runtime` inside `.venv` and add a `.pth` file in `site-packages` pointing `os.add_dll_directory` to `.venv/Scripts`. Register the virtual environment as a Jupyter kernel named `task-lists-venv` using `ipykernel install --user` so all notebooks run against the same packages.",
+          "score": 0.5807
+        }
+      ],
+      "top_score": 0.65,
+      "fallback_used": false,
+      "latency_s": 15.73,
+      "input_tokens": 302,
+      "output_tokens": 83
+    },
+    {
+      "question": "What files should never be committed to Git?",
+      "answer": "Based on the provided documents, you should never commit:\n* Virtual environments (`.venv/`) [git_workflow.md#c2]\n* Large dataset folders (`data/`) [git_workflow.md#c2]\n* Compiled caches (`__pycache__/`) [git_workflow.md#c2]\n* Local secret files (`.env`) [git_workflow.md#c2]",
+      "sources": [
+        {
+          "chunk_id": "git_workflow.md#c2",
+          "source": "git_workflow.md",
+          "text": "push with `git push -u origin feat/dayXX`, and open a pull request into `dev` for mentor review. Never commit virtual environments (`.venv/`), large dataset folders (`data/`), compiled caches (`__pycache__/`), or local secret files (`.env`). Verify `.gitignore` blocks them before running `git add`. To undo an",
+          "score": 0.526
+        },
+        {
+          "chunk_id": "git_workflow.md#c3",
+          "source": "git_workflow.md",
+          "text": "(`.env`). Verify `.gitignore` blocks them before running `git add`. To undo an uncommitted edit in a single file, use `git restore <path>`. Do not push new commits expecting them to join an already-merged pull request.",
+          "score": 0.483
+        },
+        {
+          "chunk_id": "git_workflow.md#c1",
+          "source": "git_workflow.md",
+          "text": "# Git Branch & PR Workflow Every daily assignment must be developed on its own feature branch created from an updated `dev` branch using `git switch -c feat/dayXX`. Make focused commits per deliverable, push with `git push -u origin feat/dayXX`, and open a pull request",
+          "score": 0.3447
+        }
+      ],
+      "top_score": 0.526,
+      "fallback_used": false,
+      "latency_s": 1.835,
+      "input_tokens": 302,
+      "output_tokens": 88
+    },
+    {
+      "question": "How should I handle HTTP 429 or 503 API errors?",
+      "answer": "You should wrap API calls with retry backoff (up to 3 attempts) to handle transient HTTP `429` rate limits and `503` high-demand server errors gracefully [llm_api_policy.md#c2, llm_api_policy.md#c3].",
+      "sources": [
+        {
+          "chunk_id": "llm_api_policy.md#c3",
+          "source": "llm_api_policy.md",
+          "text": "3 attempts) to handle transient HTTP `429` rate limits and `503` high-demand server errors gracefully. For RAG pipelines, always enforce a minimum similarity threshold (`min_score`) and return an honest fallback message without calling the LLM when no relevant context is retrieved.",
+          "score": 0.4948
+        },
+        {
+          "chunk_id": "llm_api_policy.md#c2",
+          "source": "llm_api_policy.md",
+          "text": "in notebook outputs, or commit `.env` to Git. Use `gemini-3.5-flash-lite` for fast, free-tier development tasks and enable `response_mime_type=\"application/json\"` whenever downstream Python code expects structured output. Wrap API calls with retry backoff (up to 3 attempts) to handle transient HTTP `429` rate limits and `503` high-demand",
+          "score": 0.2765
+        }
+      ],
+      "top_score": 0.4948,
+      "fallback_used": false,
+      "latency_s": 1.702,
+      "input_tokens": 270,
+      "output_tokens": 64
+    }
+  ],
+  "edge_cases": {
+    "off_topic_fallback": {
+      "question": "What is the best recipe for chocolate cake?",
+      "answer": "I don't know based on the provided documents. No passages met the minimum relevance threshold \u2014 try rephrasing or uploading a relevant document.",
+      "sources": [],
+      "top_score": 0.0,
+      "fallback_used": true,
+      "latency_s": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "empty_query": "Question must not be empty or whitespace-only.",
+    "invalid_top_k": "top_k must be a positive integer, got 0.",
+    "empty_upload": "Uploaded file 'blank.md' is empty.",
+    "bad_upload_ext": "Unsupported file type '.exe'. Upload .md or .txt files only."
+  }
+}

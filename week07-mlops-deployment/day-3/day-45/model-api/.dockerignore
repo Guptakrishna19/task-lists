@@ -1,0 +1,26 @@
+# Secrets and local environments (never bake into image)
+.env
+.env.*
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Git and IDE files
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Runtime logs and non-runtime artifacts
+logs/
+*.log
+*.jsonl
+*.ipynb
+.ipynb_checkpoints/
+test_*.py
+README.md

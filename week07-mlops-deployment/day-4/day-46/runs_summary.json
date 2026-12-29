@@ -1,0 +1,79 @@
+[
+  {
+    "run_name": "ridge_alpha_1",
+    "run_id": "4dc0640c29944d07bdc212bc583a2eba",
+    "model_type": "Ridge",
+    "params": {
+      "alpha": 1.0
+    },
+    "rmse": 0.66,
+    "mae": 0.4739,
+    "r2": 0.675,
+    "train_time_s": 0.057
+  },
+  {
+    "run_name": "ridge_alpha_10",
+    "run_id": "189491828d5d44319a4b68e519677533",
+    "model_type": "Ridge",
+    "params": {
+      "alpha": 10.0
+    },
+    "rmse": 0.6601,
+    "mae": 0.4739,
+    "r2": 0.6749,
+    "train_time_s": 0.017
+  },
+  {
+    "run_name": "rf_20_d8",
+    "run_id": "927a840d52a34821a08ae6b34677126a",
+    "model_type": "RandomForest",
+    "params": {
+      "n_estimators": 20,
+      "max_depth": 8
+    },
+    "rmse": 0.5774,
+    "mae": 0.3991,
+    "r2": 0.7512,
+    "train_time_s": 0.164
+  },
+  {
+    "run_name": "rf_40_d12",
+    "run_id": "cdf71dc595ff4b5488cf0a22007a450c",
+    "model_type": "RandomForest",
+    "params": {
+      "n_estimators": 40,
+      "max_depth": 12
+    },
+    "rmse": 0.5256,
+    "mae": 0.3478,
+    "r2": 0.7939,
+    "train_time_s": 0.364
+  },
+  {
+    "run_name": "rf_60_d16",
+    "run_id": "e26b51e0a54446c1ad66eacea97a3ec2",
+    "model_type": "RandomForest",
+    "params": {
+      "n_estimators": 60,
+      "max_depth": 16
+    },
+    "rmse": 0.5078,
+    "mae": 0.3286,
+    "r2": 0.8076,
+    "train_time_s": 0.578
+  },
+  {
+    "run_name": "hgb_120_lr008",
+    "run_id": "7358fdaa92f64490b5bc7ddacc970571",
+    "model_type": "HistGradientBoosting",
+    "params": {
+      "max_iter": 120,
+      "learning_rate": 0.08,
+      "max_depth": 8
+    },
+    "rmse": 0.4609,
+    "mae": 0.3071,
+    "r2": 0.8415,
+    "train_time_s": 0.347
+  }
+]

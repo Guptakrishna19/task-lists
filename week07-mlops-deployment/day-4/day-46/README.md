@@ -35,5 +35,8 @@ cd week07-mlops-deployment\day-4\day-46
 ```
 Open **`http://127.0.0.1:5001`**, select experiment **`california-housing-day46`**, and take a screenshot of the run comparison table to save here as `mlflow_ui.png` (optional for your PR).
 
+## MLflow UI Screenshot (6 Logged Runs)
+![MLflow UI Runs Table](mlflow_ui.png)
+
 ## Comparison Chart
 ![MLflow Runs Comparison](runs_comparison.png)

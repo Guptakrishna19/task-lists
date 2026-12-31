@@ -1,20 +1,19 @@
 """Docker-ready FastAPI service wrapping the California Housing Random Forest pipeline."""
 
-from contextlib import asynccontextmanager
 import os
-from pathlib import Path
 import time
-from typing import Any, Dict, List
 import uuid
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any
 
+import joblib
+import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-import joblib
-import pandas as pd
-from pydantic import BaseModel, Field, model_validator
-
 from logging_config import setup_logging
+from pydantic import BaseModel, Field, model_validator
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_VERSION = os.getenv("MODEL_VERSION", "california-rf-docker-v1")
@@ -37,7 +36,7 @@ FEATURE_ORDER = [
 
 # In Docker, logging to stdout (default) lets `docker logs <container>` capture everything cleanly.
 logger = setup_logging(Path(LOG_FILE_ENV) if LOG_FILE_ENV else None)
-model_state: Dict[str, Any] = {
+model_state: dict[str, Any] = {
     "model": None,
     "model_path": str(MODEL_PATH),
     "model_version": MODEL_VERSION,
@@ -110,7 +109,7 @@ async def lifespan(app: FastAPI):
                 "model_path": str(model_path),
             },
         )
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - keep API up to serve 503 on load failure
         model_state["model"] = None
         logger.error(
             "model_load_failed",
@@ -153,7 +152,7 @@ async def request_logging_middleware(request: Request, call_next):
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
     request_id = getattr(request.state, "request_id", "unknown")
-    clean_errors: List[Dict[str, Any]] = [
+    clean_errors: list[dict[str, Any]] = [
         {"loc": list(e.get("loc", ())), "msg": e.get("msg", ""), "type": e.get("type", "")}
         for e in exc.errors()
     ]

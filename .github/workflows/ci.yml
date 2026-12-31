@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main, "feat/**"]
+  pull_request:
+    branches: [dev, main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r week07-mlops-deployment/day-3/day-45/model-api/requirements.txt
+          pip install ruff pytest httpx
+
+      - name: Lint with ruff
+        run: |
+          ruff check \
+            week07-mlops-deployment/day-3/day-45/model-api/main.py \
+            week07-mlops-deployment/day-3/day-45/model-api/logging_config.py \
+            week07-mlops-deployment/day-3/day-45/model-api/test_container_app.py \
+            week07-mlops-deployment/day-5/day-47/tests/
+
+      - name: Run pytest suite
+        run: |
+          pytest -v week07-mlops-deployment/day-5/day-47/tests/

@@ -1,11 +1,11 @@
 """Structured JSON logging configuration driven by the LOG_LEVEL env var."""
 
-from datetime import datetime, timezone
 import json
 import logging
 import os
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 STANDARD_ATTRS = set(
     logging.LogRecord("", 0, "", 0, "", (), None).__dict__.keys()
@@ -16,8 +16,8 @@ class JSONFormatter(logging.Formatter):
     """Format log records as single-line JSON objects."""
 
     def format(self, record: logging.LogRecord) -> str:
-        payload: Dict[str, Any] = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+        payload: dict[str, Any] = {
+            "timestamp": datetime.now(UTC).isoformat(),
             "level": record.levelname,
             "logger": record.name,
             "message": record.getMessage(),
@@ -30,7 +30,7 @@ class JSONFormatter(logging.Formatter):
         return json.dumps(payload, default=str)
 
 
-def setup_logging(log_file: Optional[Path] = None) -> logging.Logger:
+def setup_logging(log_file: Path | None = None) -> logging.Logger:
     """Configure a structured JSON logger using LOG_LEVEL from environment."""
     level_name = os.getenv("LOG_LEVEL", "INFO").upper()
     level = getattr(logging, level_name, logging.INFO)
